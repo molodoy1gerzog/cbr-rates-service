@@ -12,13 +12,6 @@ cd "$SRC"
 sudo docker compose pull app
 sudo docker compose up -d --wait --wait-timeout 120
 
-echo ">>> Installing nginx config"
-sudo install -m 644 "$SRC/deploy/nginx/cbr-rates.conf" \
-    /etc/nginx/sites-available/cbr-rates
-
-sudo nginx -t
-sudo systemctl reload nginx
-
 echo ">>> Checking health"
 for attempt in {1..10}; do
     if curl --fail --silent --show-error --max-time 2 \
