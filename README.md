@@ -68,7 +68,7 @@ curl http://127.0.0.1:8001/rates/history
 
 1. `git pull --ff-only` — получает новый код с GitHub;
 2. `docker compose pull app` и `docker compose up -d --wait` — скачивает готовый образ из GHCR и перезапускает контейнер;
-3. устанавливает конфиг nginx, проверяет его (`nginx -t`) и перечитывает;
+3. Настройка сервера (nginx, Docker, фаервол, SSH) описана в репозитории infra и применяется Ansible;
 4. проверяет `/health` через nginx; при ошибке выводит логи контейнера и завершается с кодом 1.
 
 ```bash
